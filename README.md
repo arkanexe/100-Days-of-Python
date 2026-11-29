@@ -13,4 +13,5 @@ Structured workspace for **Stage A0 (Close Python Core: Days 32–40)** and **De
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```

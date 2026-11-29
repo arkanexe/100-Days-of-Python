@@ -1,0 +1,10 @@
+# Stage A0 — 100 Days of Python Core Dependencies
+pandas
+numpy
+prettytable
+heroes
+colorgram.py
+pyperclip
+pillow
+requests
+python-dotenv
