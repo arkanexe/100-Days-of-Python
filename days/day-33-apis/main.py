@@ -1,9 +1,12 @@
 # Day 33: APIs, HTTP status codes & requests (write your own implementation)
-from urllib import response
+
+
+from datetime import UTC, datetime
 
 import requests
-MY_LAT  = 51.507351
-MY_LONG = -0.127758
+
+MY_LAT = 7.304606
+MY_LONG = 5.132284
 # response = requests.get(url="http://api.open-notify.org/iss-now.json")
 # response.raise_for_status()
 
@@ -17,14 +20,19 @@ MY_LONG = -0.127758
 # print(iss_position)
 
 
+parameters = {"lat": MY_LAT, "lng": MY_LONG, "formatted": 0}
 
-parameters = {
-    "lat": MY_LAT,
-    "lng": MY_LONG
-}
-
-reponse = requests.get(url="https://api.sunrise-sunset.org/json")
-reponse.raise_for_status()
+response = requests.get(url="https://api.sunrise-sunset.org/json", params=parameters)
+response.raise_for_status()
 
 data = response.json()
-print(data)
+
+sunrise = data["results"]["sunrise"].split("T")[1].split(":")[0]
+sunset = data["results"]["sunset"].split("T")[1].split(":")[0]
+
+time_now = datetime.now(UTC).hour
+
+
+print(sunrise)
+print(sunset)
+print(time_now)
