@@ -13,7 +13,7 @@ password = os.getenv("SMTP_PASSWORD")
 
 if not my_email or not password:
     raise ValueError("Missing SMTP_USER or SMTP_PASSWORD in the .env")
-MY_LAT = 7.304606  # FUTA, Akure
+MY_LAT = 7.304606
 MY_LONG = 5.132284
 
 
@@ -26,13 +26,7 @@ def is_iss_overhead():
     iss_longitude = float(data["iss_position"]["longitude"])
 
     # Your position is within +5 or -5 degrees of the ISS position.
-    if (
-        MY_LAT - 5 <= iss_latitude <= MY_LAT + 5
-        and MY_LONG - 5 <= iss_longitude <= MY_LONG + 5
-    ):
-        return True
-
-    return False
+    return MY_LAT - 5 <= iss_latitude <= MY_LAT + 5 and MY_LONG - 5 <= iss_longitude <= MY_LONG + 5
 
 
 def is_night():
@@ -51,9 +45,7 @@ def is_night():
     sunset = int(data["results"]["sunset"].split("T")[1].split(":")[0])
     time_now = datetime.now(UTC).hour
 
-    if time_now >= sunset or time_now <= sunrise:
-        return True
-    return False
+    return time_now >= sunset or time_now <= sunrise
 
 
 while True:
