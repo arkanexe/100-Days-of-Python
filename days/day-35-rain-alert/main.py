@@ -14,6 +14,7 @@ API_KEY = os.getenv("WEATHER_KEY")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 MESSAGE_ENDPOINT = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
+FORCE_TEST = os.getenv("FORCE_TEST", "false").lower() == "true"
 
 
 if not API_KEY or not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -51,6 +52,10 @@ def send_telegram_alert(message: str) -> None :
         raise SystemExit(f"Telegram API error: {err}")
 
 
-if will_it_rain(weather_code):
-    message = "It's going to rain today. Bring an umbrella"
+if will_it_rain(weather_code) or FORCE_TEST:
+    message = (
+        "It's going to rain today. Bring an umbrella"
+        if will_it_rain(weather_code)
+        else "[TEST] Rain Alert bot is live on GitHub Actions (no rain forecast)."
+    )
     send_telegram_alert(message)
