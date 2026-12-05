@@ -1,0 +1,38 @@
+name: Weekday Stock News Alert (TSLA)
+
+on:
+  schedule:
+    # 22:00 UTC = 23:00 WAT, Mon–Fri (right after US stock market close)
+    - cron: "0 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force_test:
+        description: "Force send a test Telegram alert even if move is under 3%"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  check-stock-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install requests python-dotenv
+
+      - name: Run Stock News Alert script
+        env:
+          STOCK_KEY: ${{ secrets.STOCK_KEY }}
+          NEWS_KEY: ${{ secrets.NEWS_KEY }}
+          STOCK_TELEGRAM_TOKEN: ${{ secrets.STOCK_TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_TEST: ${{ inputs.force_test || 'false' }}
+        run: python days/day-36-stock-news/main.py
