@@ -82,6 +82,8 @@ else:
 
 percent = round(abs(diff_percent))
 
+print(percent)
+
 if abs(diff_percent) >= 3 or FORCE_TEST:
     try:
         news_response = requests.get(

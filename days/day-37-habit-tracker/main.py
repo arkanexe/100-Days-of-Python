@@ -39,9 +39,6 @@ headers = {"X-USER-TOKEN": TOKEN}
 # print(response.text)
 pixel_endpoint = f"{graph_endpoint}/{GRAPH_ID}"
 
-
-print()
-
 pixel_config = {
     "date": date,
     "quantity": input("How many Kilometers did you cycle today? "),
