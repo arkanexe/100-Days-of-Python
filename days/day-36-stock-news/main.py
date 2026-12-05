@@ -43,7 +43,7 @@ def send_telegram_alert(message: str) -> None:
     }
 
     try:
-        telegram_msg = requests.post(url=MESSAGE_ENDPOINT, json=payload, timeout=15)
+        telegram_msg = requests.post(url=MESSAGE_ENDPOINT, json=payload, timeout=30)
         telegram_msg.raise_for_status()
     except requests.RequestException as err:
         raise SystemExit(f"Telegram API error: {err}")
