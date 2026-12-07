@@ -83,7 +83,7 @@ def main() -> None:
     duration = get_duration()
     workout = fetch_workout(activity=activity_doing, duration_min=duration)
     log_workout_to_sheet(workout=workout, date_str=today, time_str=time)
-    print("Logged: ... kcal")
+    print(f"Logged: {workout['total_calories']}  kcal")
 
 
 if __name__ == "__main__":
