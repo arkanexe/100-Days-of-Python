@@ -12,7 +12,7 @@ class PriceSearch:
         try:
             response = requests.get(url=COINGECKO_SEARCH_URL, params=params, timeout=15)
             response.raise_for_status()
-            coins = response.json()
+            coins = response.json().get("coins", [])
         except requests.RequestException as err:
             raise RuntimeError(f"CoinGecko search failed for '{coin_name}': {err}")
 
@@ -25,7 +25,7 @@ class PriceSearch:
             return {}
         params = {"ids": ",".join(coin_ids), "vs_currencies": "usd,ngn"}
         try:
-            response = requests.get(url=COINGECKO_PRICE_URL, params=params)
+            response = requests.get(url=COINGECKO_PRICE_URL, params=params, timeout=15)
             response.raise_for_status()
             data = response.json()
         except requests.RequestException as err:
